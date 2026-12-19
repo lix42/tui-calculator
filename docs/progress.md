@@ -1542,3 +1542,27 @@ drop our workarounds.
 - **Still worked around:** `Color::Reset` as white (`resolve_default_colors`)
   and Ratzilla's key/mouse callbacks dying on a size-changing resize (our
   `document` listeners). Not yet reported upstream.
+
+## deps-ratzilla-upstream — `Cargo.toml`, `Cargo.lock`, `.github/workflows/*.yml`
+Status: done (2026-12-18). Goal: drop Lix's Ratzilla fork now that #189/#191
+are merged, and refresh the other dependencies.
+
+- **Ratzilla:** both PRs merged 2026-10-23, but no release yet: crates.io is
+  still 0.3.1, and release PR ratatui/ratzilla#183 (0.3.2, both fixes in its
+  changelog) is unmerged. So `[patch.crates-io]` now points at the official
+  repo, `ratatui/ratzilla` `rev = 2f6f7ef` (#191's merge commit), instead of
+  `lix42/ratzilla` tag `calc-pin-1`. Upstream's `dom.rs` differs from the tag
+  only in `window_size()` also honoring a pending resize (a review-round
+  change); we don't call it. Next step: when 0.3.2 ships, delete the patch and
+  set `crates/web` to `ratzilla = "0.3.2"`.
+- **Lockfile:** `cargo update`, all semver-compatible (no manifest change; every
+  direct dep already allows its latest). Notable: `wasm-bindgen` 0.2.114 →
+  0.2.130 (`web-sys`/`js-sys` 0.3.107), `arboard` 3.7.0, `palette` 0.7.7.
+- **CI:** `actions/checkout` v4 → v7 (Node 24 runtime, separate creds file,
+  fork-PR block under `pull_request_target`, none of which affect us); Trunk
+  v0.21.14 → v0.22.2 (changelog: a `dist/` lock, per-artifact wasm-bindgen
+  hashing; the "stop `trunk serve` first" advice in CLAUDE.md still stands).
+  0.22 leaves an empty `dist/.trunk-lock` after a build; the `build` job's
+  Build step deletes it so neither host publishes it.
+- **Verified:** workspace tests, clippy (native + wasm32 web), the core's wasm32
+  build, and the release `trunk build` with Trunk 0.22.2.

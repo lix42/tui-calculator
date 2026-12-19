@@ -36,6 +36,7 @@
 [x] web-paste: (optional) DOM `paste` listener → shared core `input::paste` (also used by native bracketed paste) → `App::apply_str`, native paste parity. Depends (hard): web-entry.
 [x] web-touch: iOS Safari: `GridBackend` wrapper fixing Ratzilla's mobile frame/grid size mismatch (panic on load) and blank repaint after resize; `pointerdown`/`pointerup` instead of `mousedown` (copy on `pointerup` for touch, the edge that grants a user gesture), phone CSS (no double-tap zoom, no long-press select/callout, `100dvh`). Also `workers_dev: false` made explicit. Depends (hard): web-entry.
 [x] web-ratzilla-fork: Ratzilla from Lix's fork (`[patch.crates-io]`, tag `calc-pin-1`) carrying our upstream fixes ratatui/ratzilla#189 (size/grid mismatch panic) and #191 (blank grid after a same-size resize); `GridBackend` and `run_frames` deleted, back to `DomBackend` + `draw_web`. Drop the patch once a release has both. Depends (hard): web-touch.
+[x] deps-ratzilla-upstream: #189/#191 merged upstream but unreleased (crates.io still 0.3.1), so the patch moves from Lix's fork to the official `ratatui/ratzilla` at `rev` 2f6f7ef; delete it once 0.3.2 ships. Plus `cargo update`, `actions/checkout@v7`, Trunk v0.22.2. Depends (hard): web-ratzilla-fork.
 
 <!-- Not a task: the `std::time::Instant` → `web-time` swap (a shared prerequisite
      of the two above) landed 2026-07-31 as a standalone 2-line change, so neither

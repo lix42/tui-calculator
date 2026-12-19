@@ -28,12 +28,13 @@ arboard = { version = "3", features = ["wayland-data-control"] }
 [dev-dependencies]
 calculator-core = { path = "crates/core", features = ["test-support"] }
 
-# Ratzilla 0.3.1 plus our two DomBackend fixes, until a release has them:
-# ratatui/ratzilla#189 (size() larger than the grid panicked on phones) and #191
-# (a resize that kept the size left the grid blank). A tag, not the PR branch,
-# because that branch gets rebased. Delete this to go back to crates.io.
+# Upstream Ratzilla's main, until a release ships our two DomBackend fixes
+# (merged 2026-10-23, queued for 0.3.2 in ratatui/ratzilla#183): #189 (size()
+# larger than the grid panicked on phones) and #191 (a resize that kept the size
+# left the grid blank). Pinned by `rev` so a later push to main can't move it.
+# Once 0.3.2 is on crates.io, delete this and bump crates/web to "0.3.2".
 [patch.crates-io]
-ratzilla = { git = "https://github.com/lix42/ratzilla", tag = "calc-pin-1" }
+ratzilla = { git = "https://github.com/ratatui/ratzilla", rev = "2f6f7eff05d966b9e9efcbacbca0027991123b5a" }
 
 # The browser build's profile (`trunk build --release --cargo-profile
 # wasm-release`, see crates/web). Size beats speed for a page download, and the

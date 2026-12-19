@@ -22,13 +22,13 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  TRUNK_VERSION: v0.21.14
+  TRUNK_VERSION: v0.22.2
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Install wasm target and Trunk
       run: |
         rustup target add wasm32-unknown-unknown
@@ -38,7 +38,10 @@ jobs:
     # under Pages' /tui-calculator/ subpath and at a host's root (Cloudflare).
     - name: Build
       working-directory: crates/web
-      run: trunk build --release --cargo-profile wasm-release --public-url ./
+      # Trunk >= 0.22 leaves its (empty) build lock in dist/; don't publish it.
+      run: |
+        trunk build --release --cargo-profile wasm-release --public-url ./
+        rm -f dist/.trunk-lock
     - name: Report size
       working-directory: crates/web/dist
       run: |
@@ -72,7 +75,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     # Reuse the Pages artifact (a single artifact.tar) instead of uploading
     # dist/ a second time, so both hosts get byte-identical files.
     - uses: actions/download-artifact@v8
